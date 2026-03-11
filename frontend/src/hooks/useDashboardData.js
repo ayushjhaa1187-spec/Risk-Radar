@@ -6,7 +6,7 @@ import {
   fetchOemExposure,
   fetchRegions,
 } from '../services/api';
-import mockData from '../data/mock-data.json';
+import mockData from '../../../docs/mock-data.json';
 
 function filterByRegionAndSeverity(items, region, minSeverity) {
   return items.filter((item) => {
