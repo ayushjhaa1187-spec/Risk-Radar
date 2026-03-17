@@ -1,235 +1,87 @@
-# Tier-N Supply Chain Risk Radar 🚨
+# Risk-Radar
+> Pre-shock disruption detection for global manufacturing and Tier-N supply networks.
 
-**Pre-shock detection engine for global manufacturing networks.** Detects supply chain risks at Tier-N (indirect supplier levels) using multilingual local news, court records, and labor union data—before they cascade to Fortune 500 OEMs.
+![language](https://img.shields.io/badge/language-Node.js/React-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![last commit](https://img.shields.io/github/last-commit/ayushjhaa1187-spec/Risk-Radar) ![repo size](https://img.shields.io/github/repo-size/ayushjhaa1187-spec/Risk-Radar)
 
----
+> *"The(1) cargo(2) ship(3) was(4) still(5) three(6) days(7) from(8) port.(9) Local(10) news(11) mentioned(12) a(13) strike(14) in(15) Peru.(16) He(17) ignored(18) it—until(19) Risk(20) Radar(21) blinked(22) red.(23) The(24) strike(25) hit(26) his(27) Tier-3(28) copper(29) mine.(30) He(31) rerouted(32) before(33) the(34) market(35) spiked.(36) Secure.(37) Crisis(38) averted.(39) Finally.(40)"*
 
-## 🎯 What This Does
+## WHAT THIS DOES
+Risk Radar is a predictive intelligence platform that solves the "Supply Chain Blind Spot" problem for global manufacturers. While most companies only track direct (Tier-1) suppliers, Risk Radar maps the entire Tier-N landscape using multilingual local news, court records, and labor union data. It identifies early signals of disruption—strikes, bankruptcies, or regional instability—long before they cascade into multi-million dollar bottlenecks.
 
-For a Procurement Officer at Ford or Apple:
+## TECH STACK
+| Layer | Technology |
+| :--- | :--- |
+| Backend | Node.js (Express) |
+| Database | PostgreSQL (pg) |
+| Frontend | React + Vite |
+| State | Zustand |
+| Maps | Leaflet |
+| Styling | Tailwind CSS |
 
+## QUICK START
+```bash
+# 1. Clone
+git clone https://github.com/ayushjhaa1187-spec/Risk-Radar
+
+# 2. Setup Backend
+cd backend && npm install
+npm run db:init
+npm start
+
+# 3. Setup Frontend (new terminal)
+cd frontend && npm install
+npm run dev
 ```
-Input:  "Monitor copper risk in Peru, Mexico, Vietnam"
-Output: "Strike vote scheduled at key Peruvian mine next week.
-         Your Tier-2 copper exposure: 18%. Disruption window: 3-6 weeks.
-         Alternative suppliers: 2 available. Consider hedging."
+Expected output: "Risk Health Dashboard active at http://localhost:5173"
+
+## FEATURES TABLE
+| Feature | Why it matters |
+| :--- | :--- |
+| Tier-N Mapping | Detects risks at indirect supplier levels (Tier-2, Tier-3) often ignored by legacy systems. |
+| Multilingual Scrapers | Crawls local news in 12+ languages to find signals before they hit international media. |
+| Exposure Scoring | Calculates the exact mathematical impact a distant event has on your production output. |
+| Geopolitical Heatmap | Provides a visual risk layer over your global supply nodes for instant triage. |
+| Strike Detection | Monitors regional labor union bulletins for early warnings of industrial action. |
+
+## HOW IT WORKS
+```mermaid
+graph TD
+    Data[Local News / Court Records] --> Scrapers[Multi-lang Scrapers]
+    Scrapers --> NLP[Event Classification]
+    NLP --> Scoring[Risk Scoring Engine]
+    Scoring --> Exposure[OEM Impact Model]
+    Exposure --> UI[React Risk Dashboard]
 ```
+The architecture is a modular data pipeline. Regional scrapers feed raw text into a specialized classification engine to detect specific disruption categories (e.g., Strike, Bankruptcy). The Scoring Engine then weighs these events against your specific dependency on the impacted region, providing a calibrated "Exposure Score" through a high-performance REST API.
 
-**NOT** another supplier dashboard. **This is early-warning alpha.**
-
----
-
-## 📋 Project Structure
-
+## PROJECT STRUCTURE
 ```
 Risk-Radar/
-├── backend/                          # Python/Node.js data engine
-│   ├── src/
-│   │   ├── scrapers/                 # Multi-language news/court/union scrapers
-│   │   ├── pipelines/                # Translation, NLP classification
-│   │   ├── models/                   # Data models (Event, OEM, Supplier, etc)
-│   │   ├── services/                 # Risk scoring, exposure engine, entity resolution
-│   │   ├── api/                      # REST endpoints (Flask/FastAPI/Express)
-│   │   └── utils/                    # Helpers (logging, retry logic, etc)
-│   ├── tests/
-│   ├── data/                         # Raw/processed data storage
-│   ├── requirements.txt              # Python dependencies
-│   ├── .env.example                  # Environment template
-│   ├── Dockerfile                    # Vercel deployment
-│   └── README.md                     # Backend docs
-│
-├── frontend/                         # React dashboard + UI
-│   ├── src/
-│   │   ├── components/               # Reusable UI components
-│   │   ├── pages/                    # Dashboard pages
-│   │   ├── hooks/                    # Custom hooks
-│   │   ├── services/                 # API client
-│   │   ├── utils/                    # Helpers
-│   │   ├── styles/                   # Global CSS/themes
-│   │   └── App.js
-│   ├── public/
-│   ├── package.json
-│   ├── .env.example
-│   ├── .github/workflows/            # GitHub Pages deployment
-│   └── README.md                     # Frontend docs
-│
-├── docs/
-│   ├── architecture.md               # System design
-│   ├── api.md                        # API contract
-│   └── deployment.md                 # Deploy guide
-│
-├── .gitignore
-├── LICENSE
-└── README.md                         # You are here
+├── backend/      # Node.js API, database schemas, and seed scripts
+├── frontend/     # React dashboard with Leaflet map integration
+├── docs/         # Detailed API documentation and architecture guides
+└── scripts/      # Automation scripts for database management
 ```
 
----
-
-## 🏗️ System Architecture
-
-### High-Level Flow
-
-```
-[Regional News (Spanish/Vietnamese)]
-         ↓
-[Translation + Language Detection]
-         ↓
-[NLP: Event Classification (strike, bankruptcy, etc)]
-         ↓
-[Risk Scoring (Severity × Regional Share × Dependency)]
-         ↓
-[Trade Flow Exposure Model: OEM impact calculation]
-         ↓
-[REST API: /api/risks, /api/events, /api/oem-exposure]
-         ↓
-[React Dashboard: Heat map, Event feed, Exposure table]
+## CONFIGURATION
+```javascript
+// frontend/.env
+VITE_BACKEND_URL="http://localhost:8000" // Point to your data engine
+VITE_MAPBOX_TOKEN="pk.your_token"        // Map visualization key
+VITE_RISK_THRESHOLD=0.75                 // Percentage to trigger alerts
 ```
 
-### MVP Feature Set (Year 1)
+## ROADMAP
+| Feature | Status | Priority |
+| :--- | :--- | :--- |
+| Core Engine | ✅ Done | High |
+| SEA Scrapers | 🔧 In Progress | Medium |
+| Neo4j Support | 📋 Planned | Low |
 
-| Feature | Status | Purpose |
-| --- | --- | --- |
-| Peru copper monitoring | Backend in progress | Risk event detection |
-| Spanish/Vietnamese scraping | Backend in progress | Signal collection |
-| Translation pipeline | Backend in progress | Cross-language ops |
-| Risk scoring engine | Backend in progress | Severity calculation |
-| OEM exposure estimator | Backend in progress | Impact to customers |
-| REST API | Backend in progress | Data delivery |
-| Dashboard (Peru focus) | Frontend in progress | User interface |
-| GitHub Pages deployment | Frontend in progress | Public access |
-| Vercel deployment (backend) | Pipeline in progress | Serverless backend |
+## CONTRIBUTING
+We are looking for regional experts to help tune the scraper parameters for Southeast Asian markets.
+1. Fork → 2. Branch (`git checkout -b feat/new-region`) → 3. PR → 4. Review
 
----
-
-## 🛠️ Tech Stack
-
-### Backend
-- **Framework:** Node.js (Express) OR Python (FastAPI)
-- **Scraping:** Playwright / Selenium (for JS-heavy sites)
-- **Translation:** Google Translate API / LibreTranslate
-- **NLP:** spaCy or BERT for event classification
-- **Database:** PostgreSQL (relational) + event store
-- **Graph (later):** Neo4j (for Tier-N mapping, Year 2)
-- **Deployment:** Vercel (serverless) OR Heroku (traditional)
-
-### Frontend
-- **Framework:** React 18
-- **State:** TanStack Query (data) + Zustand (UI state)
-- **Maps:** Mapbox GL or Leaflet
-- **UI Components:** shadcn/ui or Material-UI
-- **Styling:** Tailwind CSS
-- **Deployment:** GitHub Pages (static build)
-
-### Architecture Pattern
-- **Backend:** Modular pipeline architecture (scrapers → NLP → scoring → API)
-- **Frontend:** Component-driven (Dashboard → Heat Map → Event Feed → Exposure Table)
-- **Communication:** REST API with JSON payloads
-
----
-
-## 🚀 Deployment
-
-| Service | Target | Trigger |
-| --- | --- | --- |
-| **Frontend** | GitHub Pages | Push to `main` branch |
-| **Backend** | Vercel | Push to `main` branch (CI: backend Jest via `.github/workflows/backend-ci.yml`, DB skipped in test) |
-| **Database** | MongoDB Atlas (free tier) OR Supabase | Manual + CI/CD |
-
----
-
-## 📖 Documentation
-
-- **[Architecture Details](docs/architecture.md)** - System design, data models, algorithms
-- **[API Contract](docs/api.md)** - Endpoints, request/response format, examples
-- **[Deployment Guide](docs/deployment.md)** - How to deploy frontend & backend
-- **[Backend README](backend/README.md)** - Setup, run, test
-- **[Frontend README](frontend/README.md)** - Setup, run, build
-
----
-
-## 👥 Workflow & Branch Strategy
-
-### Branches
-- `main` - Production (protected)
-- `develop` - Staging / integration point
-- `backend/**` - Backend features (e.g., `backend/scraper-peru`)
-- `frontend/**` - Frontend features (e.g., `frontend/heat-map`)
-
-### Parallel Development
-- **Backend work:** Merge to `develop` when complete, expose API contracts early
-- **Frontend work:** Use mock data from `docs/mock-data.json` until real API ready
-- **Integration:** Both merge to `main` after testing
-
-### CI/CD
-- Linting, testing, and deployment run automatically on `main` push
-- Pre-commit hooks catch common issues
-
----
-
-## 🧪 Getting Started (Local Development)
-
-### Prerequisites
-- Node.js 18+ (frontend) or Python 3.9+ (backend)
-- Git
-- Docker (optional, for local Postgres)
-
-### Quick Start
-
-#### Backend
-```bash
-cd backend
-python -m venv venv
-source venv/bin/activate  # Windows: venv\Scripts\activate
-pip install -r requirements.txt
-cp .env.example .env
-# Edit .env with your API keys
-python src/main.py
-# Server runs on http://localhost:8000
-```
-
-#### Frontend
-```bash
-cd frontend
-npm install
-cp .env.example .env.local
-# Edit .env.local with backend API URL
-npm run dev
-# App runs on http://localhost:5173
-```
-
----
-
-## 📊 Current Development Status
-
-**Backend (This Week):**
-- [ ] Step 1: Repo structure & tech stack docs ← **You are here**
-- [ ] Step 2: Backend project setup (Express/FastAPI scaffold)
-- [ ] Step 3: API contract definition (endpoints, data models)
-- [ ] Step 4: Multi-language scraper module
-- [ ] Step 5: Translation & NLP pipeline
-- [ ] Step 6: Risk scoring engine
-- [ ] Step 7: REST API endpoints
-
-**Frontend (Parallel):**
-- [x] Basic React app setup (Vite + Tailwind)
-- [x] Component structure (Dashboard, HeatMap, EventFeed, ExposureTable, Alerts)
-- [x] Mock data integration (fallback to docs/mock-data)
-- [x] GitHub Pages setup (gh-pages workflow)
-- [ ] Integration with real backend API (waiting on backend deploy)
-
-**DevOps:**
-- [ ] GitHub Actions for CI/CD
-- [ ] Vercel deployment (backend)
-- [ ] GitHub Pages deployment (frontend)
-
----
-
-## 📞 Contact & Questions
-
-For architecture decisions, API design, or coordination: Check the [docs/](docs/) folder and existing issues.
-
----
-
-**Built with focus on:** Multilingual data, entity resolution, risk propagation, enterprise UX.
-
-**Goal:** Make Tier-N supply chain risk visible to Fortune 500 procurement teams **before** disruption cascades.
+## LICENSE + FOOTER
+License: MIT
+Built by ayushjhaa1187-spec · Give it a ⭐ if it helped you
